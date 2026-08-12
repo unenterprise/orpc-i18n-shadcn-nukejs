@@ -1,12 +1,13 @@
-# i18n-shadcn-nukejs
+# orpc-i18n-shadcn-nukejs
 
-A [NukeJS](https://nukejs.com) starter with **shadcn/ui** and **i18n** wired up out of the box — a hero landing page, a locale-aware routing setup (default locale unprefixed at `/`, other locales prefixed like `/fr`), and deploy-ready builds for Node, Vercel, and Cloudflare.
+A [NukeJS](https://nukejs.com) starter with **oRPC**, **shadcn/ui**, and **i18n** wired up out of the box — a hero landing page, type-safe RPC, a locale-aware routing setup (default locale unprefixed at `/`, other locales prefixed like `/fr`), and deploy-ready builds for Node, Vercel, and Cloudflare.
 
 > **Your next project** — *NukeJS has got you*
 
 ## Features
 
 - ⚡ [NukeJS](https://nukejs.com/docs) — full-stack React framework (SSR, HMR, file-based routing)
+- 🔗 [oRPC](https://orpc.unnoq.com) — end-to-end type-safe RPC; single client that calls the router directly on the server (no HTTP round-trip) and uses fetch on the browser
 - 🎨 [Tailwind CSS v4](https://nukejs.com/docs/examples/tailwindcss) + [shadcn/ui](https://nukejs.com/docs/examples/shadcn) — `Button` component included, add more with `npx shadcn@latest add <component>`
 - 🌍 [i18n](https://nukejs.com/docs/i18n) via `[locale]` routing — default locale (English) served unprefixed at `/`, other locales prefixed (`/fr`), with `/en` permanently redirecting to `/`
 - 🧭 Locale-aware 404s — unknown routes return a real 404 instead of silently falling back to the default locale
@@ -18,7 +19,7 @@ A [NukeJS](https://nukejs.com) starter with **shadcn/ui** and **i18n** wired up 
 Do not clone the repository. Instead, use the following command to create a new project based on this example:
 
 ```bash
-npx degit unenterprise/i18n-shadcn-nukejs
+npx degit unenterprise/orpc-i18n-shadcn-nukejs
 ```
 
 Then install dependencies and start the dev server:
@@ -29,6 +30,22 @@ npm run dev
 ```
 
 Visit `http://localhost:3000`.
+
+## oRPC
+
+The unified client in `app/lib/rpc/client.ts` detects the environment at runtime:
+
+- **Server (SSR)** — calls the router directly in-process via `createRouterClient` (no HTTP, works on Vercel/Cloudflare without self-fetch issues)
+- **Browser** — uses a fetch-based `RPCLink` to `/rpc`
+
+```ts
+import { orpc } from "../lib/rpc/client";
+
+// works in both server components and client components
+const time = await orpc.time.getCurrent();
+```
+
+Add new procedures in `app/lib/rpc/router.ts` — they're immediately available with full type safety on both sides.
 
 ## Routing / locales
 
@@ -44,7 +61,7 @@ in local dev, on Vercel, and inside the Cloudflare Worker build.
 ## Project structure
 
 ```
-i18n-shadcn-nukejs/
+orpc-i18n-shadcn-nukejs/
 ├── app/
 │   ├── pages/
 │   │   ├── layout.tsx         # root layout — loads /styles.css + favicon
@@ -56,6 +73,9 @@ i18n-shadcn-nukejs/
 │   │   ├── ui/button.tsx      # shadcn Button
 │   │   └── LangSwitcher.tsx   # client-side language toggle
 │   ├── lib/
+│   │   ├── rpc/
+│   │   │   ├── client.ts     # unified oRPC client (direct on server, fetch on browser)
+│   │   │   └── router.ts     # oRPC router — define procedures here
 │   │   ├── utils.ts           # shadcn cn() helper
 │   │   └── useI18n.ts         # i18n hook (reads locale from the request)
 │   ├── locales/
@@ -65,6 +85,8 @@ i18n-shadcn-nukejs/
 │       ├── favicon.ico
 │       ├── robots.txt
 │       └── llms.txt
+├── server/
+│   └── rpc/[...rest].ts       # HTTP handler exposing the router at /rpc
 ├── middleware.ts               # locale canonicalization + 404 guard (runtime-agnostic)
 ├── global.css                  # Tailwind + shadcn theme tokens
 ├── components.json             # shadcn CLI config
