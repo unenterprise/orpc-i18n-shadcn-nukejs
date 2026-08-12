@@ -1,0 +1,30 @@
+{
+  "meta": { "lang": "en", "dir": "ltr" },
+
+  "site": {
+    "title": "NukeJS — Your next project",
+    "description": "NukeJS has got you. A minimal, opinionated full-stack React framework with SSR, HMR, file-based routing, and API routes out of the box."
+  },
+
+  "nav": {
+    "docs": "Docs",
+    "github": "GitHub"
+  },
+
+  "hero": {
+    "eyebrow": "React. Weaponized.",
+    "headline": "Your next project",
+    "slug": "NukeJS has got you",
+    "body": "Server-render everything, hydrate only what moves. File-based routing, API routes, and zero-config deploys — ready before you finish your coffee.",
+    "primaryCta": "Get started",
+    "secondaryCta": "Read the docs"
+  },
+
+  "actions": {
+    "switchLang": "Switch language"
+  },
+
+  "footer": {
+    "tagline": "Built with NukeJS."
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "meta": { "lang": "fr", "dir": "ltr" },
+
+  "site": {
+    "title": "NukeJS — Votre prochain projet",
+    "description": "NukeJS s'occupe de tout. Un framework React full-stack minimal et opinionné, avec SSR, HMR, routage par fichiers et routes API prêts à l'emploi."
+  },
+
+  "nav": {
+    "docs": "Documentation",
+    "github": "GitHub"
+  },
+
+  "hero": {
+    "eyebrow": "React. Militarisé.",
+    "headline": "Votre prochain projet",
+    "slug": "NukeJS s'occupe de tout",
+    "body": "Tout est rendu côté serveur, seul ce qui bouge est hydraté. Routage par fichiers, routes API, et déploiements sans configuration — prêts avant la fin de votre café.",
+    "primaryCta": "Commencer",
+    "secondaryCta": "Lire la documentation"
+  },
+
+  "actions": {
+    "switchLang": "Changer de langue"
+  },
+
+  "footer": {
+    "tagline": "Construit avec NukeJS."
+  }
+}
